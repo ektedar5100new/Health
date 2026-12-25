@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health is Wealth</title>
+<meta name="description" content="A simple diet and exercise website for women, with Indian food. Enter weight, height and age, and choose milk or no milk for lactose intolerance; the food plan, water, cost and exercise change to match. It gives breakfast, lunch, evening and dinner, a 7-day vegetarian and non-vegetarian plan with cost in rupees, cardio and home strengthening steps, and a photo comparison at age 50. Marigold and plum look. Also known as a diet plan, meal planner or fitness guide.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0916);--ink:light-dark(#35102a,#fbeaf2);--soft:light-dark(#6b4a60,#d3b3c5);--line:light-dark(#ead9e3,#4b2540);--tint:light-dark(#fff3d6,#36152a);--red:light-dark(#c2183a,#ff8a9d);--gold:#f7b21a;--plum:#4a1236;--teal:#0b5a5e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:23px;font-weight:700}
+p{margin:10px 0 0;max-width:66ch}a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;padding:0 max(5vw,16px)}
+nav .in{display:flex;gap:6px 20px;align-items:center;overflow-x:auto}
+nav b{font:700 20px "Baloo 2",sans-serif;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;padding:12px 2px;white-space:nowrap;min-height:44px}nav a:hover{text-decoration:underline}
+.brand{display:none;background:var(--plum);color:#fff;font:700 26px/1.2 "Baloo 2",sans-serif;text-align:center;margin:0;padding:12px 16px 2px;max-width:none}
+@media(max-width:560px){.brand{display:block}nav b{display:none}nav .in{justify-content:space-between;gap:12px}nav a{font-size:15px}}
+.hero{background:var(--gold);color:#35102a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.hero>div{padding:clamp(30px,5vw,72px) clamp(16px,4vw,56px) clamp(30px,5vw,72px) max(5vw,16px);align-self:center}
+.hero img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:52% 40%}
+.hero p{font-size:19px}
+.btn{display:inline-block;margin-top:20px;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{order:-1;height:auto;min-height:0;aspect-ratio:16/10;max-height:380px;object-position:55% 40%}}
+</style>
+<p class="brand">Health is Wealth</p>
+<nav aria-label="Main"><div class="in"><b>Health is Wealth</b><a href="#numbers">Numbers</a><a href="#diet">Meals</a><a href="#weekfood">Week</a><a href="#cardio">Cardio</a><a href="#strength">Strength</a></div></nav>
+<style>
+.you{display:grid;grid-template-columns:1fr 1.5fr .8fr;gap:12px;margin-top:20px}
+.you label,.you .lb{display:block;font-weight:700;font-size:17px;margin-bottom:4px}
+.you input[type=number]{display:block;width:100%;min-height:54px;border:3px solid var(--plum);border-radius:12px;background:#fff;color:#35102a;color-scheme:light;font:800 25px "Baloo 2",sans-serif;padding:4px 10px}
+.milk{grid-column:1/-1;border:0;padding:0;margin:0}
+.milk legend{font-weight:700;font-size:17px;padding:0;margin-bottom:4px}
+.milk>div{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--plum);border-radius:12px;overflow:hidden;background:#fff}
+.milk label{margin:0;position:relative;display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 10px;cursor:pointer;line-height:1.2}
+.milk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.milk label:has(input:checked){background:var(--plum);color:#fff}
+.milk label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:-6px}
+:root[data-nomilk] .mk,:root:not([data-nomilk]) .nm{display:none!important}
+.mul{margin-top:16px;border-bottom:2px solid #35102a}
+.mul div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) auto;gap:10px;align-items:baseline;border-top:2px solid #35102a;padding:8px 0;font-size:19px}
+.mul b{font:700 22px "Baloo 2",sans-serif}.mul strong{font:800 30px/1.1 "Baloo 2",sans-serif;white-space:nowrap}
+.hero .sm{font-size:16px}
+@media(max-width:400px){.mul div{font-size:17px}.mul b{font-size:19px}.mul strong{font-size:25px}}
+</style>
+<header class="hero" id="numbers">
+<div><h1>Multiply your weight to know how much to eat</h1>
+<div class="you">
+<div><label for="kg">Weight, kg</label><input id="kg" type="number" min="35" max="140" step="0.5" value="65" inputmode="decimal"></div>
+<div><label for="ft">Height, feet and inches</label><div class="ht"><input id="ft" aria-label="Height in feet" type="number" min="4" max="6" value="5" inputmode="numeric"><input id="inch" aria-label="Height in inches" type="number" min="0" max="11" step="0.5" value="5" inputmode="decimal"></div></div>
+<div><label for="age">Age</label><input id="age" type="number" min="18" max="90" value="45" inputmode="numeric"></div>
+<fieldset class="milk"><legend>Milk, curd and paneer</legend><div><label><input type="radio" name="milk" id="milkyes" checked>I can take milk</label><label><input type="radio" name="milk" id="milkno">No milk at all (lactose)</label></div></fieldset>
+</div>
+<div class="mul" id="mul" aria-live="polite"></div>
+<p class="sm" id="hNote"></p></div>
+<img src="hero.jpg" alt="Smiling older woman with short blonde hair, in a jacket and trousers, rowing a boat"></header>
+
+<style>
+.calc{background:var(--plum);color:#fff}
+.calc p{color:#f3d9e6}
+.form{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin-top:20px}.form>label{flex:0 1 300px}.form>.chk{flex:0 1 auto}
+.form label{display:block;font-weight:500}
+.form select{display:block;width:100%;min-height:48px;margin-top:4px;border:0;border-radius:10px;padding:8px 12px;font:500 18px Mukta,sans-serif;background:#fff;color:#35102a;color-scheme:light}
+.ht{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:48px}.chk input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+#bmi{margin-top:12px;background:#64204b;border-radius:12px;padding:12px 16px;max-width:none}
+.mine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.6vw,34px);margin-top:20px}
+.mine div{border-top:3px solid var(--gold);padding:12px 0 8px}.mine strong{display:block;font:800 clamp(23px,2.5vw,29px)/1.1 "Baloo 2",sans-serif;color:var(--gold);margin:2px 0 6px}
+.mine span{color:#f3d9e6;font-size:16px;line-height:1.4;display:block}
+@media(max-width:900px){.mine{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.mine{grid-template-columns:minmax(0,1fr)}.you{grid-template-columns:1fr 1fr}.you>div:nth-child(2){grid-column:1/-1;order:1}.milk{order:2}}
+</style>
+<section class="band calc"><div class="in">
+<h2 id="mineHead"></h2>
+<p>Change your weight, height, age or milk choice above. The meals, week plan, cost, water, cardio and strengthening on this page all change with it.</p>
+<div class="mine" id="mine" aria-live="polite"></div>
+<div class="form">
+<label for="act">Daily activity<select id="act"><option value="0">Mostly sitting</option><option value="3">Exercise on most days</option></select></label>
+<label class="chk" for="meno"><input id="meno" type="checkbox">My periods have stopped (menopause)</label>
+</div>
+<p id="bmi" aria-live="polite"></p>
+</div></section>
+
+<style>
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,30px);margin-top:24px}
+.pair article{border-radius:20px;overflow:hidden;background:var(--tint)}
+.pair img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pair article>div{padding:16px clamp(12px,2vw,26px) 22px}
+.pair ul{margin:8px 0 0;padding-left:19px}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,50px);align-items:center;margin-top:34px}
+.real img{width:100%;border-radius:18px;aspect-ratio:5/4;object-fit:cover}
+@media(max-width:700px){.pair img{aspect-ratio:3/5}.real{grid-template-columns:minmax(0,1fr)}.pair h3{font-size:20px}.pair ul{font-size:16px;padding-left:16px}}
+</style>
+<section class="band" id="fifty"><div class="in">
+<h2>Two women, both 50 years old</h2>
+<p>Same age and same height. The difference is years of balanced food, walking and strengthening.</p>
+<div class="pair" id="pair"></div>
+<p class="key">These two pictures were made with AI and the women are not real people. They show common changes, not a rule. Every body is different, and it is never too late to start.</p>
+<div class="real"><img src="taichi.jpg" alt="Older woman with white curly hair, in a full-sleeve striped top and black trousers, exercising on a beach">
+<div><h3>A real example: Joan MacDonald, Canada</h3>
+<p>At 70 she weighed about 90 kg and took medicines for blood pressure, cholesterol and acid reflux. She started with about 15 minutes of exercise a day, light weights and a more balanced diet.</p>
+<p>She lost more than 27 kg over the next years. At 80 she still lifts weights.</p>
+<p><a href="https://www.aarp.org/health/healthy-living/getting-fit-at-70/">See her photos and story on AARP</a>. Her results are her own; yours will differ, and medicines should be changed only by a doctor.</p>
+<p class="key">The photo beside this is a different woman, shown as an example of staying active.</p></div></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,4vw,54px);align-items:center}
+.two img{width:100%;border-radius:18px;max-height:470px;object-fit:cover}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;margin-top:9px;line-height:1.25}
+.bar i{display:block;height:20px;border-radius:0 10px 10px 0;background:var(--gold)}.bar.n i{background:var(--red)}
+.bar b{font:700 19px "Baloo 2",sans-serif;white-space:nowrap}
+.bar small{color:var(--soft);display:block;font-size:14px}
+.key{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;font-size:16px}.two>img{max-height:320px}}
+</style>
+<style>
+.meals{display:grid;gap:16px;margin-top:24px}
+.ml{display:grid;grid-template-columns:9.5em minmax(0,1fr) minmax(0,1fr);background:var(--tint);border-radius:18px;overflow:hidden}
+.ml>div{padding:16px 18px}.ml>div:first-child{background:var(--plum);color:#fff}
+.ml h3{font-size:25px}.ml>div:first-child span{font-size:15px;color:#f3d9e6}
+.ml h4{margin:0;font:700 19px "Baloo 2",sans-serif}.ml ul{margin:4px 0 6px;padding-left:19px}
+.ml small{font-size:15px;color:var(--red);font-weight:700}
+.tag{font-size:15px;font-weight:700;display:flex;gap:7px;align-items:center}.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:#2e9e4f}.tag.n::before{background:#c2183a}
+.food{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin-top:20px}.food img{width:100%;height:clamp(150px,22vw,260px);object-fit:cover;border-radius:16px}
+@media(max-width:760px){.ml{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ml>div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px}.ml>div{padding:12px 14px;font-size:16px}.ml ul{padding-left:16px}.food{gap:8px}.food img{border-radius:10px}}
+</style>
+<section class="band" id="diet"><div class="in">
+<h2>What to eat in one day</h2>
+<p id="planText"></p>
+<div class="food"><img class="mk" src="veg.jpg" alt="Vegetarian thali with rice, roti, dal, sabzi and salad"><img src="dal.jpg" alt="Bowl of dal with curry leaves"><img src="nonveg.jpg" alt="Bowl of chicken curry"></div>
+<div class="meals" id="meals"></div>
+<p class="key" id="dayTot"></p>
+</div></section>
+
+<style>
+.nomilk{background:light-dark(#fff3d6,#36152a)}
+.sw{width:100%;border-collapse:collapse;margin-top:18px}.sw th{text-align:left;font:700 18px "Baloo 2",sans-serif;padding:8px 14px 8px 0}
+.sw td{padding:11px 14px 11px 0;border-top:1px solid light-dark(#e3cfa0,#5a3050);vertical-align:top}.sw td:first-child{width:24%;color:var(--soft)}.sw td b{font:700 20px/1.2 "Baloo 2",sans-serif}.sw td:nth-child(2){width:34%}
+.nomilk .cols{margin-top:28px}
+.go{background:light-dark(#4a1236,#f7b21a);color:light-dark(#fff,#35102a);font:700 18px Mukta,sans-serif;border:0;cursor:pointer;min-height:48px}
+@media(max-width:700px){.sw thead{display:none}.sw tr{display:block;border-top:1px solid light-dark(#e3cfa0,#5a3050);padding:10px 0}.sw td,.sw td:first-child,.sw td:nth-child(2){display:block;width:auto;border:0;padding:1px 0}.sw td:first-child::before{content:"Instead of "}}
+</style>
+<section class="band nomilk" id="nomilk"><div class="in">
+<h2>If milk does not suit you</h2>
+<p class="mk">If you are very sensitive to lactose, use these in place of milk foods. One tap changes the full plan, vegetarian and non-vegetarian.</p>
+<p class="nm"><b>Your plan now has no milk, curd, paneer, buttermilk or ghee.</b> These are the foods used in their place.</p>
+<button type="button" class="btn go mk" id="goNo">Change my plan to no milk</button><button type="button" class="btn go nm" id="goYes">Go back to the plan with milk</button>
+<table class="sw"><thead><tr><th>Instead of</th><th>Take this</th><th>Why it works</th></tr></thead><tbody>
+<tr><td>Milk, 1 glass</td><td><b>Soya milk, 1 glass (200 ml)</b></td><td>About 5 g protein and 240 mg calcium. Buy unsweetened, with "added calcium" on the pack, and shake it first.</td></tr>
+<tr><td>Paneer, 50 g</td><td><b>Tofu (soya paneer), 70 g</b></td><td>About 10 g protein, close to paneer. Cook it the same way.</td></tr>
+<tr><td>Curd, 1 katori</td><td><b>One more half katori of dal, chana or rajma, with salad</b></td><td>About 4 g protein; a katori of curd gives 5 g. Lemon gives the sour taste.</td></tr>
+<tr><td>Buttermilk, lassi</td><td><b>Lemon water or coconut water</b></td><td>No lactose. Keep sugar out.</td></tr>
+<tr><td>Milk tea</td><td><b>Lemon tea, black tea or tea with soya milk</b></td><td>Take it one hour away from meals.</td></tr>
+<tr><td>Ghee, butter</td><td><b>Groundnut, mustard or sesame oil</b></td><td>Ghee can still have traces of milk.</td></tr>
+</tbody></table>
+<div class="cols">
+<div><h3>Milk hides here</h3><ul><li>Naan, bread, biscuits, cake, chocolate</li><li>Kadhi, kheer, khoya, most mithai</li><li>Restaurant gravies made with cream or butter</li><li>Whey protein powder</li></ul></div>
+<div><h3>Words to look for on a pack</h3><ul><li>Milk solids, milk powder</li><li>Whey, lactose</li><li>Cream, butter, curd, cheese</li></ul></div>
+<div><h3>Tell your doctor or chemist</h3><ul><li>Some tablets contain lactose. Ask for one without it; do not stop a medicine yourself.</li><li>Without milk, ask for calcium, vitamin D and B12 advice.</li><li>Rash or swelling after milk can be an allergy, not lactose, so see a doctor. For trouble breathing, call 112.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.wkt{table-layout:fixed;width:100%;border-collapse:collapse;margin-top:14px;font-size:16px;line-height:1.35}
+.wkt th{text-align:left;font:700 17px "Baloo 2",sans-serif;padding:10px 9px;background:var(--plum);color:#fff}
+.wkt td{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.wkt td b{display:block}.wkt small{font-size:14px;color:var(--soft)}
+.wkt .c{white-space:nowrap;font:700 18px "Baloo 2",sans-serif;color:var(--red)}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.cost div{background:var(--gold);color:#35102a;border-radius:18px;padding:16px 20px}
+.cost strong{display:block;font:800 clamp(30px,4.4vw,44px)/1.1 "Baloo 2",sans-serif}
+.pr{columns:3;column-gap:30px;padding:0;list-style:none;font-size:16px}.pr li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0;break-inside:avoid}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}
+@media(min-width:761px){.wkt th:first-child{width:10.8%}.wkt th:nth-child(4){width:16%}.wkt th:nth-child(6),.wkt th:nth-child(7){width:7.5%}}
+@media(max-width:760px){.wkt thead{display:none}.wkt tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}.wkt td{border:0;padding:8px 12px}.wkt td:first-child{grid-column:1/-1;background:var(--plum);color:#fff}.wkt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:14px;font-weight:700;color:var(--red)}.pr{columns:1}.cost{gap:10px}.cost div{padding:12px 14px}}
+</style>
+<section class="band" id="weekfood"><div class="in">
+<h2>One week plan with cost in India</h2>
+<p id="weekText"></p>
+<div class="cost" id="cost"></div>
+<h3 style="margin-top:32px">Vegetarian week</h3><table class="wkt" id="wv"></table>
+<h3 style="margin-top:32px">Non-vegetarian week</h3><table class="wkt" id="wn"></table>
+<p class="key">Drink a glass of water before each meal. Vegetables, fruit and dal can be changed for whatever is cheap and in season. Amounts are raw weight for one woman.</p>
+<details><summary>Prices used for this budget</summary><ul class="pr" id="prices"></ul>
+<p class="key">Rice, atta, dals, besan, ragi, milk, egg and oil are all-India average retail prices from the Department of Consumer Affairs, 25 December 2026. Items marked "about" are our estimates of common city prices. Soya milk and tofu prices are also estimates, from online shops. Each day also adds ₹10 for salt, masala and tea. Cooking gas is not included.</p></details>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<div class="two"><div>
+<h2>How much dal gives how much protein</h2>
+<p id="dalText"></p>
+<div id="bars" style="margin-top:16px"></div>
+<p class="key">Red bars are non-vegetarian foods. Dal and flour are weighed raw and dry.</p>
+</div><img src="cook.jpg" alt="Older woman with blonde hair preparing a salad in her kitchen"></div>
+</div></section>
+
+<style>
+.swap{background:var(--gold);color:#35102a}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:20px}
+.cols ul{margin:8px 0 0;padding-left:20px}
+.min{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:18px}
+.min div{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px}
+.min b{font:700 20px/1.15 "Baloo 2",sans-serif}.min strong{display:block;font:800 22px/1.2 "Baloo 2",sans-serif;color:var(--red)}
+@media(max-width:760px){.cols,.min{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band swap"><div class="in">
+<h2>Carbohydrate: which kind and when</h2>
+<div class="cols">
+<div><h3>Eat mostly</h3><ul><li>Whole wheat, jowar, bajra or ragi roti</li><li>Dal, rajma, chana</li><li>Whole fruit and vegetables</li></ul></div>
+<div><h3>Measure it</h3><ul><li>White rice: one katori cooked at a meal</li><li>Potato: count it as a carbohydrate, not as a vegetable</li><li>Poha, upma, idli: add dal, <span class="mk">curd</span><span class="nm">tofu</span> or egg beside it</li></ul></div>
+<div><h3>Keep small</h3><ul><li>Sugar: under 25 g a day, about 5 teaspoons including tea</li><li>Biscuits, bakery items, sweets</li><li>Fruit juice and cold drinks</li></ul></div>
+</div>
+<p style="margin-top:18px"><b>Easy plate rule:</b> half the plate vegetables and fruit, one quarter roti or rice, one quarter dal, <span class="mk">curd, paneer</span><span class="nm">chana, tofu</span>, egg, fish or chicken.</p>
+</div></section>
+<section class="band"><div class="in">
+<h2>Minerals and vitamins each day</h2>
+<p>Do not multiply these by weight. They stay the same for every adult woman who is not pregnant or breastfeeding.</p>
+<div class="min" id="min"></div>
+</div></section>
+
+<style>
+.water{background:light-dark(#d5f1f0,#0a3a3d)}
+.glasses{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.glasses span{width:78px;height:82px;border-radius:6px 6px 14px 14px;border:3px solid light-dark(#0b5a5e,#9be0dd);background:linear-gradient(transparent 22%,light-dark(#4fb8c4,#2b8f9a) 22%);display:grid;place-items:end center;font-size:13px;line-height:1.1;text-align:center;padding-bottom:7px;color:light-dark(#04282a,#fff);font-weight:700}
+</style>
+<section class="band water"><div class="in">
+<h2 id="wHead"></h2>
+<p id="wText"></p>
+<div class="glasses" id="glasses"></div>
+<p>Drink one extra glass before and one after exercise, and more in hot weather. <span class="mk">Buttermilk, lemon</span><span class="nm">Coconut water, lemon</span> water without sugar and thin dal also count. Pale yellow urine is a good sign.</p>
+</div></section>
+
+<style>
+.cardio{background:var(--teal);color:#fff}
+.cardio .key{color:#cdebea}
+.pics{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin-top:24px}
+.pics img{width:100%;height:clamp(210px,34vw,410px);object-fit:cover;border-radius:16px}.pics img{object-position:50% 22%}.pics figure:first-child img{object-position:60% 40%}
+.pics figure{margin:0}.pics figcaption{font-size:15px;margin-top:6px}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;align-items:end}
+.wk div{background:#0f7377;border-radius:14px 14px 0 0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.wk strong{font:800 28px/1 "Baloo 2",sans-serif;color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:34px}
+.facts ul{list-style:none;padding:0;margin:8px 0 0}.facts li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #2b8185;padding:7px 0}
+.big{font:800 34px/1.1 "Baloo 2",sans-serif;color:var(--gold);margin-top:8px}
+@media(max-width:760px){.pics{grid-template-columns:1fr 1fr}.pics figure:first-child{grid-column:1/-1}.pics figure:first-child img{height:clamp(230px,56vw,420px);object-position:60% 35%}.wk{grid-template-columns:1fr 1fr;align-items:stretch}.wk div{min-height:0!important;border-radius:14px}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cardio" id="cardio"><div class="in">
+<h2 id="cHead"></h2>
+<p id="cText"></p>
+<div class="pics">
+<figure><img src="hero.jpg" alt="Older woman rowing on calm water"><figcaption>Any activity you enjoy is good</figcaption></figure>
+<figure><img src="bike.jpg" alt="Older woman in a warm jumper cycling on an exercise bike at home"><figcaption>Cycling at home</figcaption></figure>
+<figure><img src="gym.jpg" alt="Woman in a full-sleeve black jacket and leggings using a shoulder machine"><figcaption>Machines at a gym</figcaption></figure>
+</div>
+<h3 style="margin-top:34px">Build up slowly</h3>
+<div class="wk" id="wk"></div>
+<div class="facts">
+<div><h3>Is my speed right?</h3><p>You can talk, but you cannot sing. If you cannot finish a sentence, slow down.</p></div>
+<div><h3>Heart rate to aim for</h3><div class="big" id="hr"></div><p id="hrText"></p></div>
+<div><h3>Energy used in 30 minutes</h3><ul id="burn"></ul><p class="key" id="burnText"></p></div>
+</div>
+</div></section>
+
+<style>
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:26px}
+.move img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:16px}
+.move h3{margin-top:12px}.move ol{margin:6px 0 0;padding-left:21px}
+.dose{font-weight:700;color:var(--red);margin-top:4px}
+@media(max-width:900px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.moves{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="strength"><div class="in">
+<h2>Strengthening: 2 days a week at home</h2>
+<p id="sText" style="font-weight:700"></p>
+<p>Muscle slowly reduces with age, and bone loss speeds up around menopause, so this part matters as much as walking. Keep at least one rest day between the two days. You need a strong chair, a wall, a mat and two full water bottles.</p>
+<p><b>Do each exercise once, then repeat the full list.</b> Breathe out when you push or lift. Each picture shows the main position of the move. In place of the dumbbell you can hold a full water bottle; a 1-litre bottle weighs about 1 kg.</p>
+<div class="moves" id="moves"></div>
+<p style="margin-top:22px"><b>When to make it harder:</b> when every round feels easy for two weeks, add 2 more repeats, then a little more weight. Muscle tiredness is normal. Sharp or joint pain means stop.</p>
+</div></section>
+
+<style>
+.week{background:var(--gold);color:#35102a}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.days div{background:#fff;border-radius:14px;padding:12px 10px;font-size:16px;line-height:1.3}.days .s{background:var(--plum);color:#fff}.days .r{background:#ffd98a}
+.days b{display:block;font:700 19px "Baloo 2",sans-serif}
+@media(max-width:860px){.days{grid-template-columns:minmax(0,1fr)}.days div{display:grid;grid-template-columns:7.6em 1fr;align-items:center}}
+.warn ul{padding-left:20px;margin:10px 0 0;max-width:72ch}
+footer{background:var(--plum);color:#f3d9e6;font-size:15px}footer h3{color:#fff}
+footer .in{display:grid;grid-template-columns:1fr 1fr;gap:30px}footer ul{padding-left:18px;margin:8px 0 0}footer li{overflow-wrap:anywhere}
+footer .credit{grid-column:1/-1;max-width:none;margin:0;padding-top:20px;border-top:1px solid rgba(243,217,230,.22);text-align:center;color:#fff}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band week" id="week"><div class="in"><h2>Your exercise week</h2>
+<div class="days" id="days"></div>
+</div></section>
+<section class="band warn"><div class="in"><h2>Talk to your doctor first if</h2>
+<ul><li>You have kidney disease. The protein amounts here may be too high for you.</li><li>You have diabetes, thyroid, heart or blood pressure problems, or take regular medicines.</li><li>You are pregnant or breastfeeding. You need more food and different minerals.</li><li>You have knee, back or hip pain, weak bones or a recent operation.</li></ul>
+<p><b>Stop exercise and get medical help</b> for chest pain, fainting or severe breathlessness. In India, call 112.</p>
+<p>This page is general education for healthy adults. It does not replace advice from a doctor or dietitian.</p></div></section>
+<footer class="band"><div class="in">
+<div><h3>Where the numbers come from</h3><ul>
+<li><a href="https://www.nin.res.in/downloads/My%20plate%20for%20the%20day%20A4.pdf">ICMR-NIN, My Plate for the Day</a>: share of energy from protein and fat</li>
+<li><a href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf">ICMR-NIN, Dietary Guidelines for Indians 2024</a>: food groups, sugar, oil</li>
+<li><a href="https://www.nin.res.in/rdabook/brief_note.pdf">ICMR-NIN, Nutrient Requirements 2020</a>: protein minimum, minerals, water</li>
+<li><a href="https://nin.res.in/ebooks/IFCT2017.pdf">Indian Food Composition Tables 2017</a>: protein, energy, calcium and iron in each food</li>
+<li><a href="https://fcainfoweb.nic.in/">Department of Consumer Affairs</a>: food prices, 25 December 2026</li>
+<li><a href="https://www.aarp.org/health/healthy-living/getting-fit-at-70/">AARP</a> and <a href="https://graziamagazine.com/us/articles/in-2017-joan-macdonalds-doctor-wanted-to-double-her-medication-nine-years-later-shes-80-and-still-lifting-weights-25497/">Grazia</a>: Joan MacDonald</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK566048/">WHO physical activity guidelines 2020</a>: 150 minutes and 2 strength days</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7299486">Study of energy formulas in women</a>: Mifflin-St Jeor</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4208946">Protein and exercise advice for adults above 65</a>: 1.0 to 1.2 g per kg</li>
+<li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition">NIDDK, lactose intolerance</a>: foods, calcium and vitamin D</li>
+<li><a href="https://www.cdc.gov/physicalactivity/basics/measuring/heartrate.htm">CDC</a>: heart rate range</li></ul>
+<p>Energy is an estimate from weight, height and age: the Mifflin-St Jeor formula for women × 1.3, or × 1.45 if you exercise on most days. We chose 1.3 because it gives the 1,660 kcal that ICMR sets for a 55 kg woman who mostly sits. It is never set below 1,200 kcal. Above BMI 25 only a quarter of the extra weight is counted. From age 65, protein is × 1.1, the middle of the advised range.</p><p>Soya milk and tofu numbers are averages from Indian packs, so check yours.</p></div>
+<div><h3>Photos</h3><p>The two women at 50 and the six strengthening pictures were made with AI in Canva. The rest are real photos, free to use under the Unsplash License.</p><ul>
+<li><a href="https://unsplash.com/photos/a-woman-rows-her-boat-on-calm-water-KkdKZdXKvao">Rowing</a>, Joseph Corl</li>
+<li><a href="https://unsplash.com/photos/woman-practices-tai-chi-on-the-beach-eVTv0dsBgt8">Beach exercise</a>, Age Cymru</li>
+<li><a href="https://unsplash.com/photos/elderly-woman-preparing-salad-in-a-kitchen-W9Vu-Cy2vtg">Kitchen</a>, Vitaly Gariev</li>
+<li><a href="https://unsplash.com/photos/a-woman-standing-on-a-scooter-gzp25Ftu4pE">Exercise bike</a>, Centre for Ageing Better</li>
+<li><a href="https://unsplash.com/photos/a-woman-sitting-on-a-bench-holding-two-dumbbells-ebcK5JLMSNA">Gym machine</a>, Ahmet Kurt</li>
+<li><a href="https://unsplash.com/photos/orange-round-bowl-with-rice-and-vegetables-6ZxmoCTe9PU">Tomato dal</a>, Kalyani Akella</li>
+<li><a href="https://unsplash.com/photos/vegetarian-indian-thali-meal-KNWcoAjMY4Q">Vegetarian thali</a>, Zoshua Colah</li>
+<li><a href="https://unsplash.com/photos/a-bowl-of-chicken-curry-next-to-a-bowl-of-rice-tsQhEvzU6MQ">Chicken curry</a>, Rimsha Noor</li></ul></div>
+<p class="credit">Website developed and designed by Ektedar</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-IN');
+// per 100 g raw: protein g, kcal, calcium mg, iron mg (IFCT 2017; mixed veg and fruit are averages; soya milk and tofu from Indian pack labels), then price per kg or litre
+const F={atta:[10.57,320,31,4.1,38.4],ragi:[7.16,321,364,4.6,56.3],rice:[7.94,356,7,.65,48.1],poha:[7.44,354,9,4.5,70],suji:[11.38,334,29,3,46.2],besan:[21.55,329,46,6.1,100.8],moong:[23.88,326,43,3.9,115],tur:[21.7,331,72,3.9,136.7],masoor:[24.35,322,44,7.1,89.7],urad:[23.06,324,56,4.7,127.1],rajma:[19.91,299,126,6.1,160],chana:[18.77,287,150,6.8,100],sattu:[20,370,80,6,180],soya:[52,345,350,20,160],milk:[3.26,73,118,.15,62.3],curd:[3.26,73,118,.15,80],paneer:[18.86,258,476,.9,430],soym:[2.7,40,120,.4,150],tofu:[14,130,200,1.8,375],egg:[13.43,148,55,1.9,146],chicken:[21.81,168,13,.8,300],fish:[19.71,102,39,1,250],peanut:[23.65,520,54,3.4,160],til:[21.7,520,1283,15,260],fruit:[1.3,60,15,.4,70],greens:[2.14,24,82,2.95,50],veg:[1.5,30,25,.6,45],oil:[0,900,0,0,190]};
+const half=n=>{const w=Math.floor(n),h=n-w>=.5;return (w||'')+(h?'½':'')||'0'},pl=(n,w)=>half(n)+' '+w+(n>1?'s':'');
+const S={atta:15,ragi:15,egg:50,milk:25,soym:25,curd:25,greens:25,veg:25,fruit:25};
+const q=(n,g)=>{const s=S[n]||5;return Math.max(s,Math.round(g/s)*s)};
+const nm={rice:'rice',poha:'poha',suji:'suji',besan:'besan',moong:'moong dal',tur:'tur dal',masoor:'masoor dal',urad:'urad dal',rajma:'rajma',chana:'chana',sattu:'sattu',soya:'soya chunks',curd:'curd',paneer:'paneer',tofu:'tofu',chicken:'chicken without bone',fish:'fish without bone',peanut:'peanuts',til:'til',fruit:'fruit',greens:'leafy greens',veg:'vegetables or salad'};
+const lab=(n,g)=>n=='atta'?`${pl(g/30,'roti')} (${g} g atta)`:n=='ragi'?`${pl(g/30,'ragi roti')} (${g} g)`:n=='egg'?pl(g/50,'egg'):n=='milk'?`${g} ml milk`:n=='soym'?`${g} ml soya milk`:`${g} g ${nm[n]}`;
+const cap1=t=>t[0].toUpperCase()+t.slice(1);
+// day: breakfast, lunch, evening, dinner -> [title, foods for 65 kg]
+const p=t=>t.split(' ').map(x=>{const [n,g]=x.split(':');return [n,+g]});
+const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MN=['Breakfast','Lunch','Evening','Dinner'],TM=['7 to 9 am','1 to 2 pm','4 to 6 pm','7 to 8:30 pm'];
+const V=[
+[['Besan chilla and milk','besan:40 veg:50 milk:200'],['Roti, rice, moong dal, palak, curd','atta:60 rice:40 moong:30 greens:100 curd:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Rajma, paneer sabzi, roti','atta:30 ragi:30 rajma:30 paneer:40 veg:150 til:10']],
+[['Vegetable poha and milk','poha:50 veg:75 peanut:10 milk:200'],['Roti, tur dal, bhindi, curd','atta:75 tur:35 veg:150 curd:150'],['Roasted chana and fruit','chana:30 fruit:100'],['Soya chunk curry, roti, salad','soya:30 atta:75 veg:150 til:10']],
+[['Moong dal chilla and curd','moong:45 veg:50 curd:150'],['Chole, rice, salad, curd','chana:45 rice:60 veg:150 curd:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Palak paneer and roti','paneer:50 greens:150 atta:90 milk:100 til:10']],
+[['Vegetable upma and milk','suji:50 veg:75 peanut:10 milk:200'],['Roti, masoor dal, methi, curd','atta:75 masoor:40 greens:100 curd:150'],['Roasted chana and fruit','chana:30 fruit:100'],['Moong dal khichdi, sabzi, curd','rice:45 moong:45 veg:150 curd:150 til:10']],
+[['Besan chilla and milk','besan:40 veg:50 milk:200'],['Rajma, rice, salad, curd','rajma:45 rice:60 veg:150 curd:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Paneer bhurji and roti','paneer:60 atta:60 ragi:30 veg:150 til:10']],
+[['Sattu paratha and curd','atta:45 sattu:30 curd:150'],['Roti, tur dal, chaulai, curd','atta:75 tur:35 greens:100 curd:150'],['Fruit and milk','fruit:100 milk:200'],['Soya and matar sabzi, roti','soya:25 atta:75 veg:150 til:10 peanut:10']],
+[['Idli, sambar and milk','rice:50 urad:15 tur:20 veg:75 milk:200'],['Vegetable pulao, chana, raita','rice:50 chana:40 veg:100 curd:200'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Dal, paneer sabzi, ragi roti','masoor:30 paneer:40 ragi:60 veg:150']]];
+const N=[
+[['Egg, roti and milk','egg:50 atta:60 veg:50 milk:200'],['Roti, rice, moong dal, palak, curd','atta:60 rice:40 moong:30 greens:100 curd:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Chicken curry, roti, salad','chicken:80 atta:30 ragi:30 veg:150 til:10']],
+[['Vegetable poha and egg','poha:50 veg:75 egg:50 milk:200'],['Fish curry, rice, salad, curd','fish:80 rice:75 veg:150 curd:150'],['Roasted chana and fruit','chana:30 fruit:100'],['Roti, tur dal, bhindi','atta:75 tur:35 veg:150 til:10']],
+[['Egg bhurji and roti','egg:100 atta:60 veg:75'],['Chole, rice, salad, curd','chana:45 rice:60 veg:150 curd:200'],['Fruit and milk','fruit:100 milk:200'],['Palak chicken and roti','chicken:70 greens:150 atta:90']],
+[['Vegetable upma and milk','suji:50 veg:75 peanut:10 milk:200'],['Roti, masoor dal, methi, curd','atta:75 masoor:40 greens:100 curd:150'],['Boiled egg and fruit','egg:50 fruit:100'],['Fish curry, roti, salad','fish:80 atta:75 ragi:30 veg:150 til:10']],
+[['Egg, roti and milk','egg:50 atta:60 veg:50 milk:200'],['Rajma, rice, salad, curd','rajma:40 rice:60 veg:150 curd:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Chicken curry, roti, sabzi','chicken:75 atta:60 ragi:30 veg:150']],
+[['Moong dal chilla and curd','moong:45 veg:50 curd:200'],['Egg curry, rice, salad','egg:100 rice:75 veg:150'],['Fruit and milk','fruit:100 milk:200'],['Roti, tur dal, chaulai, curd','atta:90 tur:30 greens:100 curd:100 til:10']],
+[['Idli, sambar and milk','rice:50 urad:15 tur:20 veg:75 milk:200'],['Chicken pulao and raita','chicken:90 rice:65 veg:100 curd:200'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Dal, sabzi, ragi roti','masoor:30 ragi:60 veg:150 greens:75']]];
+const VX=[
+[['Besan chilla and soya milk','besan:40 veg:50 soym:200'],['Roti, rice, moong dal, palak, salad','atta:60 rice:40 moong:45 greens:100 veg:100'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Rajma, tofu sabzi, roti','atta:30 ragi:30 rajma:30 tofu:75 veg:150 til:10']],
+[['Vegetable poha and soya milk','poha:50 veg:75 peanut:10 soym:200'],['Roti, tur dal, bhindi, salad','atta:75 tur:45 veg:200'],['Roasted chana and fruit','chana:30 fruit:100'],['Soya chunk curry, ragi roti, salad','soya:30 atta:30 ragi:45 veg:150 til:10']],
+[['Moong dal chilla and soya milk','moong:45 veg:50 soym:200'],['Chole, rice, salad','chana:55 rice:60 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Palak tofu and roti','tofu:100 greens:150 atta:60 ragi:30 til:10']],
+[['Vegetable upma and soya milk','suji:50 veg:75 peanut:10 soym:200'],['Roti, masoor dal, methi, salad','atta:75 masoor:45 greens:100 veg:75'],['Roasted chana and fruit','chana:30 fruit:100'],['Moong dal khichdi, tofu sabzi','rice:45 moong:35 tofu:75 veg:150 til:10']],
+[['Besan chilla and soya milk','besan:40 veg:50 soym:200'],['Rajma, rice, salad','rajma:55 rice:60 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Tofu bhurji and roti','tofu:100 atta:60 ragi:30 veg:150 til:10']],
+[['Sattu paratha and soya milk','atta:45 sattu:30 soym:200'],['Roti, tur dal, chaulai, salad','atta:75 tur:45 greens:100 veg:75'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Soya and matar sabzi, ragi roti','soya:30 atta:30 ragi:45 veg:150 til:10']],
+[['Idli, sambar and soya milk','rice:50 urad:15 tur:20 veg:75 soym:200'],['Vegetable pulao, chana, salad','rice:50 chana:50 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Dal, tofu sabzi, ragi roti','masoor:30 tofu:75 ragi:60 veg:150 til:10']]];
+const NX=[
+[['Egg, roti and soya milk','egg:50 atta:60 veg:50 soym:200'],['Roti, rice, moong dal, palak, salad','atta:60 rice:40 moong:45 greens:100 veg:75'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Chicken curry, ragi roti, salad','chicken:80 atta:30 ragi:30 veg:150 til:10']],
+[['Vegetable poha and egg','poha:50 veg:75 egg:50 soym:200'],['Fish curry, rice, salad','fish:100 rice:75 veg:150'],['Roasted chana and fruit','chana:30 fruit:100'],['Roti, tur dal, bhindi','atta:45 ragi:30 tur:40 veg:150 til:10']],
+[['Egg bhurji, roti and soya milk','egg:100 atta:60 veg:75 soym:200'],['Chole, rice, salad','chana:50 rice:60 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Palak chicken and roti','chicken:80 greens:150 atta:60 ragi:30 til:10']],
+[['Vegetable upma and soya milk','suji:50 veg:75 peanut:10 soym:200'],['Roti, masoor dal, methi, salad','atta:75 masoor:45 greens:100 veg:75'],['Boiled egg and fruit','egg:50 fruit:100'],['Fish curry, ragi roti, salad','fish:100 atta:45 ragi:45 veg:150 til:10']],
+[['Egg, roti and soya milk','egg:50 atta:60 veg:50 soym:200'],['Rajma, rice, salad','rajma:50 rice:60 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Chicken curry, roti, sabzi','chicken:80 atta:30 ragi:45 veg:150 til:10']],
+[['Moong dal chilla and soya milk','moong:45 veg:50 soym:200'],['Egg curry, rice, salad','egg:100 rice:75 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Roti, tur dal, chaulai','atta:60 ragi:30 tur:45 greens:100 til:10']],
+[['Idli, sambar and soya milk','rice:50 urad:15 tur:20 veg:75 soym:200'],['Chicken pulao and salad','chicken:100 rice:65 veg:150'],['Fruit and roasted peanuts','fruit:100 peanut:20'],['Dal, sabzi, ragi roti','masoor:35 ragi:60 veg:150 greens:75 til:10']]];
+// fits each day to one person: protein foods and grains are sized separately so the day meets her protein (G.p) and energy (G.k)
+const GR=['atta','ragi','rice','poha','suji'],FX=['fruit','greens','veg','til','peanut','milk','curd','paneer','soym'],lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+function calc(W,G){const size=lim(G.k/1700,.7,1.25),oil=20*size;return W.map(day=>{
+ const all=day.flatMap(m=>p(m[1]));let eggs=0;
+ const fit=egg=>{let P=[0,0],C=[0,0],X=[0,oil*9];all.forEach(([n,g])=>{const [d,w]=n=='egg'&&egg?[X,egg]:GR.includes(n)?[C,g]:FX.includes(n)?[X,g*size]:[P,g];d[0]+=F[n][0]*w/100;d[1]+=F[n][1]*w/100});
+  const p1=G.p*1.03-X[0],k1=G.k-X[1],D=P[0]*C[1]-C[0]*P[1];let c=lim((P[0]*k1-P[1]*p1)/D,.45,2.4),a=lim((p1-c*C[0])/P[0],.5,2.6);if(a==.5)c=lim((k1-a*P[1])/C[1],.45,2.4);return [a,c]};
+ let [a,c]=fit(0);const eb=all.filter(x=>x[0]=='egg').reduce((t,x)=>t+x[1],0);
+ if(eb){eggs=lim(Math.round(eb*a/50),1,3)*50;[a,c]=fit(eggs)}
+ const T=[0,0,0,0,10],add=(n,g)=>F[n].map((v,i)=>{const x=i==4?v*g/1000:v*g/100;T[i]+=x;return x});add('oil',oil);
+ const m=day.map(([t,f])=>{const z=[0,0,0,0,0],it=p(f).map(([n,g])=>{const w=n=='egg'?eggs:q(n,g*(GR.includes(n)?c:FX.includes(n)?size:a));add(n,w).forEach((x,i)=>z[i]+=x);return lab(n,w)});return {t,it,a:z}});return {m,T}})}
+// one person: weight used, energy, protein
+function who(w,h,age,act){const bmi=w/h/h,lo=18.5*h*h,cap=25*h*h,r=Math.round((w<lo?lo:w>cap?cap+(w-cap)/4:w)*2)/2,pm=age>=65?1.1:1;
+ const kcal=Math.max(1200,Math.round((10*r+625*h-5*age-161)*(act?1.45:1.3)/10)*10),pr=r*pm,fat=kcal*.3/9;return {bmi,lo,hi:22.9*h*h,r,pm,kcal,pr,fat,carb:(kcal-pr*4-fat*9)/4}}
+const r5=n=>f(Math.round(n/5)*5),mean=(R,i)=>R.reduce((a,d)=>a+d.T[i],0)/7;
+const B=[['Soya beans, 30 g dry',.3*37.8],['Chicken, 80 g raw',.8*21.81,1],['Fish (rohu), 80 g raw',.8*19.71,1],['Paneer, 50 g',.5*18.86,0,'m'],['Tofu, 70 g',.7*14],['Moong or masoor dal, 1 katori (30 g dry)',.3*23.88],['Egg, 1 boiled',.5*13.43,1],['Milk, 1 glass (200 ml)',2*3.26,0,'m'],['Soya milk, 1 glass (200 ml)',2*2.7],['Rajma, 1 katori (30 g dry)',.3*19.91],['Curd, 1 katori (150 g)',1.5*3.26,0,'m'],['Peanuts, 20 g',.2*23.65],['Roti, 1 (30 g atta)',.3*10.57]].sort((a,b)=>b[1]-a[1]);
+$('bars').innerHTML=B.map(([n,v,m,d])=>`<div class="bar${m?' n':''}${d?' mk':''}"><span>${n}</span><i style="width:${v/B[0][1]*100}%"></i><b>${f(v)} g</b></div>`).join('');
+const num=(i,a,b,d)=>{const e=$(i),v=parseFloat(e.value);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
+function go(){
+ const w=num('kg',35,140,65),ft=num('ft',4,6,5),inch=num('inch',0,11.5,5),h=(ft*12+inch)*.0254,age=num('age',18,90,45),act=+$('act').value,meno=$('meno').checked,nm=$('milkno').checked;
+ document.documentElement.toggleAttribute('data-nomilk',nm);
+ const {bmi,lo,hi,r,pm,kcal,pr,fat,carb}=who(w,h,age,act),adj=Math.abs(r-w)>.6,W=r+' kg',me=`${w} kg, ${ft} ft ${inch} in, age ${age}`;
+ const old=age>=65,thin=bmi<18.5,young=age<40&&!thin,low=bmi>=25;
+ $('mul').innerHTML=[['Protein','× '+pm,f(pr)+' g'],['Carbohydrate','× '+(carb/r).toFixed(1),f(carb)+' g'],['Fat','× '+(fat/r).toFixed(1),f(fat)+' g'],['Water','× 35 ml',(r*.035).toFixed(1)+' litres']].map(a=>`<div><b>${a[0]}</b><span>${r} ${a[1]}</span><strong>${a[2]}</strong></div>`).join('');
+ $('hNote').innerHTML=(adj?`For your height we use ${W}, not ${w} kg. `:'')+`Every day, about ${f(kcal)} kcal. The numbers you multiply by also change a little with height and age.`;
+ $('mineHead').textContent=`Your plan: ${me}${nm?', no milk':''}`;
+ const reps=old?8:young?12:10,rnd=young?3:2,kg=old?'half-litre bottles':young?'2 kg weights':'1-litre bottles',mins=thin?20:30;
+ $('mine').innerHTML=[['Food',f(kcal)+' kcal a day','From your weight, height and age. It goes down slowly as age goes up.'],['Protein',f(pr)+' g a day',old?`${r} × 1.1, because the body needs more after 65 to keep muscle.`:`${r} × 1. It becomes × 1.1 from age 65.`],['Milk',nm?'None at all':'Milk, curd, paneer',nm?'Soya milk, tofu, dal and til are used in place of milk foods.':'If milk upsets your stomach, choose "No milk at all" above.'],['Exercise',`${mins} min walk, 5\u00a0days`,`Strengthening 2 days: about ${reps} repeats, ${rnd} rounds, ${kg}.${old?' Balance practice 3 days.':''}`]].map(([a,b,c])=>`<div>${a}<strong>${b}</strong><span>${c}</span></div>`).join('');
+ $('bmi').innerHTML=`BMI is <b>${bmi.toFixed(1)}</b>. For Indian adults 18.5 to 22.9 is the healthy range, which is ${f(lo)} to ${f(hi)} kg at this height. `+(thin?`This is underweight, so please see a doctor. The page uses ${W}, the lowest healthy weight.`:adj?`So that you do not overeat, the page uses ${W} in place of ${w} kg.`:bmi>=23?'This is slightly above the range. Regular meals, walking and strengthening are enough; crash dieting is not needed.':'This is in the healthy range.')+` Never eat less than ${W} × 0.83 = ${f(r*.83)} g of protein, the ICMR minimum.`;
+ $('dalText').innerHTML=`One katori of cooked dal, made from 30 g of dry dal, gives about <b>7 g of protein</b>. You need ${f(pr)} g a day. From dal alone that would be about ${f(pr/7.16)} katoris, which is too much. So take 1 to 2 katoris of dal and fill the rest with these foods.`;
+ const G={p:pr,k:kcal},RV=calc(nm?VX:V,G),RN=calc(nm?NX:N,G);
+ $('planText').textContent=`This is Monday for ${me}${nm?', with no milk foods':''}. All weights are raw, before cooking. The goal is about ${f(pr)} g of protein and ${f(kcal)} kcal in the day.`;
+ const col=(R,i,t,c)=>{const m=R[0].m[i];return `<div><span class="tag ${c}">${t}</span><h4>${m.t}</h4><ul>${m.it.map(z=>`<li>${cap1(z)}</li>`).join('')}</ul><small>${f(m.a[0])} g protein, about ₹${f(m.a[4])}</small></div>`};
+ $('meals').innerHTML=MN.map((n,i)=>`<article class="ml"><div><h3>${n}</h3><span>${TM[i]}</span></div>${col(RV,i,'Vegetarian','')}${col(RN,i,'Non-vegetarian','n')}</article>`).join('');
+ const tt=T=>`${f(T[0])} g protein, ${f(Math.round(T[1]/10)*10)} kcal, about ₹${r5(T[4])}`;
+ $('dayTot').textContent=`Full day, vegetarian: ${tt(RV[0].T)}. Non-vegetarian: ${tt(RN[0].T)}. Totals include about 4 teaspoons of oil and ₹10 for masala and tea${nm?' without milk':''}.`;
+ const tb=(R,id)=>$(id).innerHTML=`<thead><tr><th>Day</th>${MN.map(n=>`<th>${n}</th>`).join('')}<th>Protein</th><th>Cost</th></tr></thead><tbody>${R.map((d,i)=>`<tr><td><b>${D[i]}</b></td>${d.m.map((m,j)=>`<td data-l="${MN[j]}"><b>${m.t}</b><small>${m.it.join(', ')}</small></td>`).join('')}<td class="c" data-l="Protein">${f(d.T[0])} g</td><td class="c" data-l="Cost">₹${r5(d.T[4])}</td></tr>`).join('')}</tbody>`;
+ tb(RV,'wv');tb(RN,'wn');
+ $('weekText').textContent=`For ${me}${nm?', no milk foods':''}. Each day gives about ${f(mean(RV,0))} g of protein in the vegetarian plan and ${f(mean(RN,0))} g in the non-vegetarian plan.`;
+ $('cost').innerHTML=[['Vegetarian',RV],['Non-vegetarian',RN]].map(([n,R])=>{const c=mean(R,4);return `<div>${n}<strong>₹${r5(c)} a day</strong>₹${f(Math.round(c*.7)*10)} a week, about ₹${f(Math.round(c*.3)*100)} a month</div>`}).join('');
+ const t=[0,1,2,3].map(i=>mean(RV,i)),n=[0,1,2,3].map(i=>mean(RN,i));
+ const ca=meno?1200:1000,lo2=Math.min(t[2],n[2]),hi2=Math.max(t[2],n[2]),r10=x=>f(Math.round(x/10)*10);
+ $('min').innerHTML=[['Calcium',f(ca)+' mg',(meno?'After menopause the need goes up. ':'After menopause this becomes 1,200 mg. ')+`Your plan gives about ${lo2<hi2-15?r10(lo2)+' to '+r10(hi2):r10(hi2)} mg. `+(lo2<ca-30?(nm?'To fill the gap take one more glass of soya milk with added calcium, or ask your doctor about a tablet. ':'To fill the gap take one more glass of milk or 15 g til. '):'')+(nm?'A glass of soya milk with added calcium gives about 240 mg, 75 g tofu 150 mg, 30 g ragi 110 mg, 10 g til 130 mg.':'A glass of milk gives about 235 mg, 30 g ragi 110 mg, 40 g paneer 190 mg, 10 g til 130 mg.')],['Iron','29 mg',`These plans give about ${f(Math.min(t[3],n[3]))} to ${f(Math.max(t[3],n[3]))} mg, so add extra greens, chana, bajra and til. Take lemon or amla with meals, and keep tea and coffee one hour away. Ask for a haemoglobin test before taking tablets.`],['Magnesium','370 mg','Whole grains, dal, peanuts, almonds, pumpkin seeds.'],['Zinc','13.2 mg','Dal, chana, til, cashew, egg, chicken.'],['Potassium','3,500 mg',nm?'Banana, coconut water, potato, dal, leafy vegetables.':'Banana, coconut water, potato, dal, curd, leafy vegetables.'],['Salt','Under 5 g','One level teaspoon for the whole day, including pickle, papad and namkeen. Use iodised salt.'],['Vitamin B12','2.2 µg',nm?'Egg, fish, chicken. A vegetarian who takes no milk gets almost none from food, so ask your doctor about a B12 tablet, or buy soya milk with added B12.':'Milk, curd, egg, fish, chicken. Vegetarians often run low, so ask your doctor for a test.'],['Vitamin D','600 IU','Hard to get from food alone. Morning sun helps. Ask your doctor before taking high-dose sachets.'],['Fibre','25 g','Whole grain roti, dal, guava, vegetables with skin.'],['Vitamin C','65 mg','Amla, guava, lemon, orange, capsicum. Helps the body take in iron.']].map(a=>`<div><p style="margin:0"><b>${a[0]}</b><strong>${a[1]}</strong></p><span>${a[2]}</span></div>`).join('');
+ const gl=Math.round(r*35/250);
+ $('wHead').textContent=`Water: ${gl} glasses a day`;$('wText').textContent=`${W} × 35 ml = ${f(r*35)} ml, or ${(r*.035).toFixed(1)} litres. Spread it through the day like this.`;
+ const tm=['On waking','After breakfast','Mid-morning','Before lunch','After lunch','Afternoon','Evening','Before dinner','After dinner'];
+ $('glasses').innerHTML=Array.from({length:gl},(_,i)=>`<span>${tm[Math.min(8,Math.round(i*8/Math.max(1,gl-1)))]}</span>`).join('');
+ const mx=220-age;$('hr').textContent=`${f(mx*.64)} to ${f(mx*.76)} beats a minute`;$('hrText').textContent=`220 − ${age} = ${mx}. Take 64% to 76% of that. If you take blood pressure tablets, use the talking test only.`;
+ $('burn').innerHTML=[['Brisk walking',4.3],...(old||low?[]:[['Dance or aerobics, low jump',5]]),['Easy cycling',4],['Climbing stairs slowly',4]].map(([n,m])=>`<li><span>${n}</span><b>${f(m*w*.5/5)*5} kcal</b></li>`).join('');
+ $('cHead').textContent=`Cardio: ${mins} minutes, 5 days a week`;
+ $('cText').textContent=thin?'Your weight is low, so keep walks short and eat full meals first. Go to 30 minutes when your weight reaches the healthy range.':`This makes 150 minutes a week, the minimum the World Health Organization gives for adults. ${old?'At your age, split it into three walks of 10 minutes, on a flat path with good shoes.':low?'To protect your knees, choose walking or cycling and avoid jumping.':'Brisk walking is enough. You can split it into 15 minutes in the morning and 15 in the evening.'}`;
+ $('wk').innerHTML=(thin?[5,10,15,20]:old?[5,10,20,30]:[10,15,20,30]).map((x,i)=>`<div style="min-height:${[120,155,190,235][i]}px"><strong>${x} min</strong>${old?['Weeks 1 and 2','Weeks 3 and 4','Weeks 5 and 6','Week 7 onwards'][i]:'Week '+(i+1)+(i==3?' onwards':'')}, ${['easy walk','normal pace',thin?'normal pace':'brisk pace',thin?'normal pace':'brisk pace'][i]}, 5 days</div>`).join('');
+ $('sText').textContent=`For age ${age}: about ${reps} repeats, ${rnd} rounds, with ${kg}.${old?' Hold a chair for support. On 3 days also practise balance: stand on one leg for 10 seconds, 5 times each side, holding the chair.':''}`;
+ document.querySelectorAll('.dose').forEach((e,i)=>e.textContent=`${old?[8,8,8,8,8,10][i]:young?[12,12,15,12,12,20][i]:[10,10,12,10,10,15][i]} times${i==3?' each arm':''}, ${rnd} rounds`);
+ const wl=`Walk ${mins} min`,bl=old?', then balance':'';
+ $('days').innerHTML=[['Monday',wl+bl],['Tuesday',wl+', then strengthening','s'],['Wednesday',wl+bl],['Thursday','Rest and stretch','r'],['Friday',wl+', then strengthening','s'],['Saturday',wl+bl],['Sunday','Rest, family time','r']].map(([d,x,c])=>`<div${c?` class="${c}"`:''}><b>${d}</b>${x}</div>`).join('');
+ $('burnText').textContent=`Approximate, for ${w} kg.`;
+}
+$('prices').innerHTML=[['Rice','₹48 a kg'],['Wheat atta','₹38 a kg'],['Ragi','₹56 a kg'],['Suji','₹46 a kg'],['Besan','₹101 a kg'],['Moong dal','₹115 a kg'],['Tur dal','₹137 a kg'],['Masoor dal','₹90 a kg'],['Urad dal','₹127 a kg'],['Milk','₹62 a litre'],['Egg','₹7.30 each'],['Cooking oil','₹190 a litre'],['Poha','about ₹70 a kg'],['Rajma','about ₹160 a kg'],['Chana','about ₹100 a kg'],['Sattu','about ₹180 a kg'],['Soya chunks','about ₹160 a kg'],['Curd','about ₹80 a kg'],['Paneer','about ₹430 a kg'],['Soya milk','about ₹150 a litre'],['Tofu','about ₹375 a kg'],['Chicken','about ₹300 a kg'],['Fish','about ₹250 a kg'],['Peanuts','about ₹160 a kg'],['Til','about ₹260 a kg'],['Fruit','about ₹70 a kg'],['Leafy greens','about ₹50 a kg'],['Vegetables','about ₹45 a kg']].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+
+const M=[
+['Chair squat','Thighs and hips','10 times, 2 rounds',['Stand in front of a chair, feet as wide as your shoulders.','Push your hips back and sit down slowly for 3 counts, arms in front.','Touch the chair, press your heels and stand up.'],'squat','sitting back to touch a chair, arms straight in front'],
+['Wall push-up','Chest, shoulders, arms','10 times, 2 rounds',['Stand one arm away from the wall, hands at chest height.','Bend your elbows and bring your chest near the wall.','Push back slowly. Keep your body straight.'],'wall','leaning with both hands on a wall, body straight'],
+['Hip bridge','Hips and lower back','12 times, 2 rounds',['Lie on your back with knees bent and feet flat.','Press your heels and lift your hips.','Hold for 2 counts and come down slowly.'],'bridge','lying on a mat with knees bent and hips lifted'],
+['One-arm row','Upper back','10 times each arm, 2 rounds',['Hold a chair with one hand and bend forward with a flat back.','Let the weight hang down.','Pull your elbow back beside your body, then lower slowly.'],'row','bending forward with one hand on a chair, pulling a dumbbell to her side'],
+['Overhead press','Shoulders','10 times, 2 rounds',['Stand or sit straight with a weight in each hand at shoulder height.','Press both weights up above your head.','Lower slowly. Do not bend your back.'],'press','standing straight with dumbbells pressed above her head'],
+['Heel raise','Calves and balance','15 times, 2 rounds',['Hold the back of a chair lightly.','Rise up on your toes.','Hold for 1 count and lower slowly.'],'heel','holding a chair back and rising on her toes']];
+$('pair').innerHTML=`<article><img src="fifty-a.jpg" alt="AI-made picture of a 50 year old woman with a wider waist, in a loose full-sleeve top and long trousers"><div><h3>50, no regular routine</h3><ul><li>Less muscle, more fat around the waist</li><li>Rounded shoulders, back gets tired</li><li>Stairs and lifting feel hard</li><li>Bones lose strength faster after menopause</li><li>Higher risk of diabetes and blood pressure</li></ul></div></article><article><img src="fifty-b.jpg" alt="AI-made picture of a 50 year old woman standing straight and smiling with two dumbbells, in a full-sleeve top and long trousers"><div><h3>50, balanced diet, cardio, strengthening</h3><ul><li>Keeps more muscle, steadier waist</li><li>Stands straight, better balance</li><li>Stairs and shopping bags feel easier</li><li>Exercise helps bones stay strong</li><li>Lower risk of diabetes and heart disease</li></ul></div></article>`;
+$('moves').innerHTML=M.map(([n,t,d,s,f,l])=>`<article class="move"><img src="move-${f}.jpg" loading="lazy" alt="${n}: woman in a full-sleeve top and long trousers, ${l}"><h3>${n}</h3><p class="dose">${d}</p><p style="margin-top:0">${t}</p><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('');
+['kg','ft','inch','age','act','meno','milkyes','milkno'].forEach(i=>$(i).addEventListener('input',go));
+[['goNo','milkno'],['goYes','milkyes']].forEach(([b,t])=>$(b).addEventListener('click',()=>{$(t).checked=true;$(t).dispatchEvent(new Event('input',{bubbles:true}));$('diet').scrollIntoView()}));
+go();
+}
+</script>
+</body>
+</html>
